@@ -270,6 +270,12 @@ public class PDFToFile {
             // Get output files
             List<File> outputFiles = Arrays.asList(tempOutputDir.toFile().listFiles());
 
+            // Sanitize Office Open XML files to remove escaped control characters (e.g., _x0003_)
+            // that can appear when converting from PDFs containing control characters
+            for (File outputFile : outputFiles) {
+                OfficeXmlSanitizer.sanitizeFile(outputFile);
+            }
+
             if (outputFiles.size() == 1) {
                 // Return single output file
                 File outputFile = outputFiles.get(0);

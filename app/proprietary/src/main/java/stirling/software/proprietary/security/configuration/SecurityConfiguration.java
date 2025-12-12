@@ -227,6 +227,11 @@ public class SecurityConfiguration {
                                                         return true;
                                                     }
 
+                                                    // Ignore CSRF for public registration endpoint
+                                                    if (uri.startsWith("/api/v1/user/register")) {
+                                                        return true;
+                                                    }
+
                                                     String apiKey = request.getHeader("X-API-KEY");
                                                     // If there's no API key, don't ignore CSRF
                                                     // (return false)

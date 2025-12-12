@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { Text, Stack, Alert } from '@mantine/core';
 import { springAuth } from '@app/auth/springAuthClient';
 import { useAuth } from '@app/auth/UseSession';
@@ -386,6 +386,17 @@ export default function Login() {
           </Stack>
         </Alert>
       )}
+
+      {/* Sign Up link */}
+      <div className="auth-section" style={{ marginTop: '1.5rem', textAlign: 'center' }}>
+        <Link
+          to="/signup"
+          className="auth-link-black"
+          style={{ fontSize: '0.875rem', textDecoration: 'none', color: 'var(--text-always-dark)' }}
+        >
+          {t('login.dontHaveAccount', "Don't have an account? Sign up")}
+        </Link>
+      </div>
 
     </AuthLayout>
   );

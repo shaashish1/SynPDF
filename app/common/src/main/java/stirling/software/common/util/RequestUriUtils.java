@@ -149,6 +149,7 @@ public class RequestUriUtils {
 
         // Public auth endpoints that don't require authentication
         return trimmedUri.startsWith("/login")
+                || trimmedUri.startsWith("/signup")
                 || trimmedUri.startsWith("/auth/")
                 || trimmedUri.startsWith("/oauth2")
                 || trimmedUri.startsWith("/saml2")
@@ -157,11 +158,16 @@ public class RequestUriUtils {
                 || trimmedUri.startsWith("/api/v1/auth/login")
                 || trimmedUri.startsWith("/api/v1/auth/refresh")
                 || trimmedUri.startsWith("/api/v1/auth/logout")
+                || trimmedUri.startsWith("/api/v1/user/register") // Public user registration
                 || trimmedUri.startsWith(
                         "/api/v1/proprietary/ui-data/login") // Login page config (SSO providers +
                 // enableLogin)
                 || trimmedUri.startsWith(
                         "/api/v1/ui-data/footer-info") // Public footer configuration
+                || trimmedUri.startsWith(
+                        "/api/v1/config/endpoints-availability") // Public endpoint availability
+                // check
+                || trimmedUri.startsWith("/api/v1/info/wau") // Public WAU info
                 || trimmedUri.startsWith("/v1/api-docs")
                 || trimmedUri.startsWith("/api/v1/invite/validate")
                 || trimmedUri.startsWith("/api/v1/invite/accept")

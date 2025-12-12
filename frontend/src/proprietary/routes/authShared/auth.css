@@ -221,15 +221,17 @@
 
 /* Login Header Styles */
 .login-header {
-  margin-bottom: 1rem; /* 16px */
+  margin-bottom: 1.5rem; /* 24px */
   margin-top: 0.5rem; /* 8px */
+  text-align: center;
 }
 
 .login-header-logos {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.75rem; /* 12px */
-  margin-bottom: 1.25rem; /* 20px */
+  margin-bottom: 0.5rem; /* 8px - reduced gap to Login text */
 }
 
 .login-logo-icon {
@@ -239,7 +241,9 @@
 }
 
 .login-logo-text {
-  height: 2rem; /* 32px - increased from 24px */
+  height: auto;
+  width: 280px; /* Increased width for prominent display */
+  max-width: 100%;
 }
 
 .login-title {

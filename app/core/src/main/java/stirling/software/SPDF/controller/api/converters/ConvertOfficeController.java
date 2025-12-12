@@ -47,8 +47,9 @@ public class ConvertOfficeController {
     private final EndpointConfiguration endpointConfiguration;
 
     private boolean isUnoconvertAvailable() {
-        return endpointConfiguration.isGroupEnabled("Unoconvert")
-                || endpointConfiguration.isGroupEnabled("Python");
+        // Only check if Unoconvert is specifically available, not just Python
+        // Python being available doesn't mean unoconvert package is installed
+        return endpointConfiguration.isGroupEnabled("Unoconvert");
     }
 
     public File convertToPdf(MultipartFile inputFile) throws IOException, InterruptedException {
